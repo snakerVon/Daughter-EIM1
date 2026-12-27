@@ -1,0 +1,27 @@
+# Local records, model and generated assets
+/private/
+/index.html
+/AGENTS.md
+*.sqlite*
+*.db
+*.f32
+*.npy
+*.npz
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.exe
+*.3dsx
+*.cia
+*.zip
+*.ttf
+*.ttc
+*.otf
+*.webp
+*.pem
+*.key
+.env*
+.venv/
+__pycache__/
+*.py[cod]

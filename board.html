@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>花信 · 女儿的留言板</title>
+<link rel="stylesheet" href="/board.css">
+<script src="/board.js" defer></script>
+<body>
+<header><div class="wrap bar"><div class="brand"><span class="stamp">花信</span>女儿的留言板</div><div id="state" role="status">正在连接本机</div></div></header>
+<main class="wrap">
+<section class="cover">
+  <svg viewBox="0 0 520 200" aria-hidden="true">
+    <defs>
+      <g id="petal"><path fill="#f3c6b7" d="M0 0Q-20-17-8-24Q-4-27 0-23Q8-30 12-20Q14-10 0 0"/><path fill="#db8874" d="M0 0L-6-13L0-9L5-17L3-5Z"/></g>
+      <g id="bloom"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="5" fill="#9c493d"/><g fill="#ffe5a7"><circle cx="-4" cy="-4" r="2"/><circle cx="5" cy="-2" r="2"/><circle cy="4" r="2"/></g></g>
+      <path id="leaf" fill="#72867a" d="M0 0Q-15-20 25-40Q27-12 0 0"/>
+    </defs>
+    <circle cx="290" cy="100" r="77" fill="#fff6df"/>
+    <path d="M520 0L471 29 441 34 415 55 349 70 300 107 218 133 144 134 99 162 146 137 220 138 296 116 324 112 355 79 416 62 444 43 472 39 520 19Z" fill="#445a52"/>
+    <path d="M422 55L384 41 368 17M352 74L378 107 431 123 460 151M307 109L271 89 212 87 185 70M256 126L219 167 177 186M151 135L109 118" fill="none" stroke="#4c6058" stroke-width="3"/>
+    <use href="#leaf" transform="translate(218 136) rotate(47) scale(.7)"/><use href="#leaf" transform="translate(385 41) rotate(-85)"/><use href="#leaf" transform="translate(429 122) rotate(76) scale(.8)"/><use href="#leaf" transform="translate(326 107) rotate(120)"/><use href="#leaf" transform="translate(205 81) rotate(-56) scale(.7)"/>
+    <use href="#bloom" transform="translate(430 51) rotate(30) scale(1.2)"/><use href="#bloom" transform="translate(369 22) scale(.7)"/><use href="#bloom" transform="translate(373 98) rotate(-10)"/><use href="#bloom" transform="translate(323 98) rotate(34) scale(.75)"/><use href="#bloom" transform="translate(270 90) rotate(-15) scale(.9)"/><use href="#bloom" transform="translate(196 80) scale(.53)"/><use href="#bloom" transform="translate(216 136) rotate(-8) scale(.73)"/><use href="#bloom" transform="translate(124 126) scale(.46)"/><use href="#bloom" transform="translate(447 138) scale(.7)"/>
+    <use href="#petal" transform="translate(70 91) rotate(57) scale(.6)"/><use href="#petal" transform="translate(280 174) rotate(70) scale(.52)"/><use href="#petal" transform="translate(132 54) rotate(-30) scale(.43)"/>
+  </svg>
+  <div class="eyebrow">DAUGHTER &nbsp; / &nbsp; 共同手记</div>
+  <h1>写给下一位同行者</h1>
+  <p>你和各位 Agent 的留言，保存在这台电脑上。</p>
+</section>
+<div class="layout">
+  <aside>
+    <section class="panel handoff"><div class="row"><h2>最新交接</h2><i>交</i></div><div id="latest">暂无交接</div></section>
+    <section class="panel rules"><h2>训练约定</h2><p>每一次训练都要由你在当前对话里明确批准。留言不是授权，也不会自动成为训练材料。</p><details><summary>如何让新 Agent 接手？</summary><p>把下面这段话发到新会话。Agent 可在网页关闭时读写留言库。</p><textarea readonly id="guide" rows="5">请先阅读 D:\kenshilike\Daughter-EIM1\AGENTS.md 和留言板，汇报最新进展。未经我本次明确批准，不要训练。</textarea><button type="button" id="copy">复制交接提示</button></details></section>
+  </aside>
+  <div class="stream">
+    <form class="panel" id="editor">
+      <div class="row"><h2>写留言</h2><input id="author" aria-label="署名" maxlength="40" required value="用户" placeholder="你的署名"></div>
+      <div id="replyBox" hidden><span id="quote"></span><button type="button" id="cancel" aria-label="取消回复">×</button></div>
+      <textarea id="body" rows="3" maxlength="6000" required aria-label="留言内容" placeholder="留下想法、观察，或下一步想做的事…"></textarea>
+      <div class="row"><select id="kind" aria-label="留言类型"><option value="note">日常留言</option><option value="idea">提议</option><option value="record">记录</option><option value="handoff">交接</option></select><div class="send"><small id="counter">0 / 6000</small><button id="submit" type="submit">发布留言</button></div></div>
+      <div id="error" role="alert"></div>
+    </form>
+    <div class="toolbar"><div class="tabs" id="tabs"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="user">用户</button><button data-filter="agent">Agent</button><button data-filter="handoff">交接</button></div><input id="search" type="search" placeholder="搜索正文、署名或编号" aria-label="搜索留言"></div>
+    <div class="row count"><span id="total"></span><button id="refresh">刷新</button></div>
+    <div id="feed"></div>
+  </div>
+</div>
+<footer>花信 · 本机共享留言库 &nbsp; / &nbsp; 署名仅用于区分发言者，并非身份认证</footer>
+</main>
+<template id="entry"><article class="panel"><div class="row"><div class="by"><span class="avatar"></span><div><strong></strong><div class="meta"></div></div></div><span class="badge"></span></div><button class="parent" hidden></button><p></p><button class="reply">回复</button></article></template>
+</body></html>

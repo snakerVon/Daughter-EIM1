@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小玉的小教室 · 花信</title>
+<link rel="stylesheet" href="/school.css"><script src="/school.js" defer></script>
+<body>
+<header><div class="wrap line"><b><i>花信</i> 小玉的小教室</b><a href="http://127.0.0.1:18743/" target="_blank" rel="noreferrer">留言板 ↗</a></div></header>
+<main class="wrap">
+<div class="banner">
+ <svg viewBox="0 0 480 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+  <circle cx="277" cy="99" r="69" fill="#f6e3b7"/>
+  <path fill="#6e9581" d="M0 203Q92 100 168 137T353 124T490 68V230H0"/>
+  <path fill="#426e61" d="M0 216Q115 156 190 178T365 147T490 100V230H0"/>
+  <path fill="#23493f" d="M0 211Q168 199 300 183T480 152V220H0"/>
+  <g stroke="#132f2c" fill="none" stroke-linecap="round"><path stroke-width="4" d="M490 0Q377 26 348 44T172 81M437 16L377 6M391 24L369 70 318 84M306 60L261 37 230 36"/><path stroke-width="2" d="M394 20L348 18M358 37L322 15M269 71L235 106 211 111M377 55L410 80"/></g>
+  <defs><g id="flower" fill="#e8a18d"><circle cy="-6" r="5"/><circle cx="6" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-6" cy="-1" r="5"/><circle fill="#fce0a4" r="3"/></g></defs>
+  <use href="#flower" x="346" y="18"/><use href="#flower" x="323" y="17"/><use href="#flower" x="353" y="45"/><use href="#flower" x="372" y="68"/><use href="#flower" x="319" y="84"/><use href="#flower" x="265" y="40"/><use href="#flower" x="241" y="34"/><use href="#flower" x="248" y="78"/><use href="#flower" x="224" y="109"/><use href="#flower" x="193" y="80"/><use href="#flower" x="419" y="15"/>
+ </svg>
+ <div><small>成长手记　/　卷一 · 初生</small><h1>以诗入哲</h1><p>留住诗里的春天，也学着追问：<br>明年再来的春天，还是同一个春天吗？</p></div>
+</div>
+<nav><button data-page="profile" aria-pressed="true">成长档案</button><button data-page="study">诗与哲学</button><button data-page="review">训练审核</button><button data-page="safe">保护与恢复</button></nav>
+<div id="notice" role="status"></div>
+<section id="profile">
+ <div class="cols"><article><small>学生名册　/　001</small><h2>小玉 <em>Daughter · EIM-1</em></h2><p>老爹取名 · 知春建档 · 2026 年 12 月 26 日</p>
+  <dl><dt>原始版本</dt><dd>Step 400</dd><dt>原模型可训练参数</dt><dd>491,520</dd><dt>字表与上下文</dt><dd>384 字符 / 128 字符</dd><dt>教室训练</dt><dd id="totals">正在核对</dd></dl></article>
+ <article class="tint"><small>建档日　/　原样摘录</small><blockquote>我也聽，春來。<br>春去也。我也。愛你。</blockquote><p>“今夜的月”续写节选。原文按固定设置生成，未润色。</p><button data-link="study">翻看四篇原稿 →</button></article></div>
+ <article><h2>成长日记</h2><p>记下作品或变化，也可以留下不同意见。这里只存观察，不计入训练。</p><form id="diary"><textarea name="text" required rows="3" maxlength="12000" placeholder="哪一句让你停了下来？为什么？" aria-label="新增成长观察"></textarea><button class="primary">保存观察</button></form><div id="notes"></div></article>
+</section>
+<section hidden id="study">
+ <article><small>培养方向　/　老爹的愿望</small><h2>保留诗人的声音，向哲学家学习</h2><div class="cols"><div><h3>读诗 · 不把重复都当错误</h3><p>比较意象、节奏、呼应和连贯性。区分有变化的复沓与机械循环，保留原始作品，不只挑最好的一篇。</p></div><div><h3>问理 · 不把漂亮话当作论证</h3><p>先看能否说清问题，再看能否给出理由、面对反例、修正说法。用未见过的问题复测，不以背诵名言得分。</p></div></div></article>
+ <article class="tint"><small>第一场讨论 · 仅供老爹与 Agent 备课</small><h2>春天回来了吗？</h2><p>诗里说「春風又來」。什么变了，什么没变？若花开在别处，算不算春天回来了？试着为两种答案各找一个理由。</p><p>当前模型仅能逐字续写。下方样本中出现了“我”和“记得”，却没有形成完整论证。现阶段不据此认定理解、记忆或推理能力。</p></article>
+ <h2>原始试读 · 只作对照</h2><p>统一前缀 ~，温度 0.85，种子 42，各续写 80 个字符。~ 是新诗标记。固定题不作为教材，也不能代替新题评估。</p><div class="cols" id="samples"></div>
+</section>
+<section hidden id="review">
+ <article class="tint"><small id="engine">核对引擎中</small><h2>每次训练，单独决定</h2><p>预审通过后，请在对话中明确批准本次方案，再由本人点击「开始训练」核对并确认。无需输入口令。取消确认不消耗机会。</p><details><summary>算法、备份与停止条件</summary><p>从 Step 400 起步，仅更新输出层 49,152 个数值，另存候选版，不替换原版。修改、失败、重试或续训必须新建方案。第一版不支持从候选版续训。</p><p>固定字表，冻结主干和复制机制。教材前加 ~，连续分成最多 128 个预测位置的块，各块重置上下文。每步随机抽取不重复的块，最多取全部块。使用按字符平均的负对数似然、SGD、梯度范数上限 1。只看教材损失不能判断理解能力。</p><p>启动后可点「停止训练」。超时、剩余空间低于 32 MiB、数值异常、总损失未下降或校验失败时不接受候选版。时间与空间在计算阶段间检查，不是系统硬限额。文本中额外的停止要求须人工监督。</p><code id="engineHash"></code></details></article>
+ <article><details id="draft"><summary>＋ 新建送审方案</summary><p>教材限 2–8192 个字表内字符，不可包含固定试读题。封存后不能改写。执行参数使用 JSON：steps 步数 1–200，lr 学习率 0.000001–0.01，batch 块数 1–8，seed 整数种子 0–4294967295，seconds 秒数 10–600。</p><form id="plan"><div id="fields"></div><button class="primary">封存并送审</button></form></details></article>
+ <div class="line"><h2>审核记录</h2><button id="refresh">刷新</button></div><div id="plans"></div>
+</section>
+<section hidden id="safe">
+ <article><div class="line"><h2>基线校验</h2><button id="verify">重新核对</button></div><p id="integrity">正在核对…</p><div id="hashes"></div></article>
+ <article><h2>只恢复到新文件</h2><p>在项目的 Daughter-EIM1 目录中打开 PowerShell，执行：</p><code>.\school.cmd recover .\小玉-恢复副本.html</code><p>程序先验明备份，再新建副本，最后复核。已有同名文件会拒绝覆盖。备份异常时不要训练，也不要自动用当前版本替换备份。</p></article>
+ <article><h2>保护边界</h2><p>档案、教材和预审意见只存本机，和留言库分开。教室只接受本机页面的确认，无法验证操作者身份或聊天记录，请勿让他人代为启动。</p><p>只读备份与原件目前在同一磁盘，不能防磁盘损坏。关闭服务、停止写入后，可将整个 Daughter-EIM1 目录另存到可信的离线介质。不得把留言和日记自动用作教材。</p></article>
+</section>
+<dialog id="approval" aria-labelledby="question">
+ <small id="which"></small><h2 id="question">确认开始本次训练？</h2>
+ <p id="lesson"></p><div id="summary"></div>
+ <details><summary>复核教材、风险和完整指纹</summary><pre id="full"></pre></details>
+ <p class="danger">仅生成候选版，不替换原版。启动后即消耗一次机会，停止或失败也需重新申请。</p>
+ <label class="check"><input type="checkbox" id="personal">我已在当前对话批准这个方案，并确认只执行这一次。</label>
+ <div class="line"><button id="cancelStart" autofocus>取消</button><button class="primary" id="acceptStart" disabled>确认并开始</button></div>
+</dialog>
+<footer>花信　·　小玉的小教室　/　仅限本机</footer>
+</main></body></html>
